@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأدوات الكهربائية - تفاصيل المنتج</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-yellow: #FFD700;
+            --secondary-white: #FFFFFF;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light-gray);
+            direction: rtl;
+        }
+        
+        .top-header {
+            background-color: var(--primary-black);
+            color: var(--secondary-white);
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        
+        .navbar {
+            background-color: var(--secondary-white) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-black) !important;
+        }
+        
+        .navbar-brand .highlight {
+            color: var(--primary-yellow);
+        }
+        
+        .nav-link {
+            color: var(--primary-black) !important;
+            font-weight: 600;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-yellow) !important;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--primary-black);
+            color: var(--primary-yellow);
+        }
+        
+        .breadcrumb {
+            background: none;
+            padding: 20px 0;
+            margin-bottom: 0;
+        }
+        
+        .breadcrumb-item a {
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .breadcrumb-item a:hover {
+            color: var(--primary-yellow);
+        }
+        
+        .breadcrumb-item.active {
+            color: var(--primary-black);
+            font-weight: 700;
+        }
+        
+        .product-detail-section {
+            padding: 50px 0 80px;
+        }
+        
+        .product-detail-card {
+            background: var(--secondary-white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.08);
+        }
+        
+        .product-gallery {
+            background: var(--light-gray);
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+            position: relative;
+        }
+        
+        .product-main-image {
+            font-size: 200px;
+            color: var(--primary-black);
+            opacity: 0.15;
+            transition: all 0.3s ease;
+        }
+        
+        .product-main-image:hover {
+            transform: scale(1.05);
+            opacity: 0.2;
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, #ffd700cc 100%);
+            color: var(--primary-black);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+        
+        .thumbnail-gallery {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background: var(--secondary-white);
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: var(--primary-yellow);
+            transform: translateY(-3px);
+        }
+        
+        .thumbnail i {
+            font-size: 30px;
+            color: var(--primary-black);
+            opacity: 0.3;
+        }
+        
+        .product-info {
+            padding: 40px;
+        }
+        
+        .product-category {
+            color: var(--primary-yellow);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .product-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-black);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+        
+        .product-rating {
+            margin-bottom: 20px;
+        }
+        
+        .stars {
+            color: var(--primary-yellow);
+            font-size: 18px;
+        }
+        
+        .rating-text {
+            color: #666;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        .product-price {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--primary-black);
+            margin-bottom: 10px;
+        }
+        
+        .product-price .currency {
+            font-size: 24px;
+            color: #666;
+        }
+        
+        .old-price {
+            font-size: 24px;
+            color: #999;
+            text-decoration: line-through;
+            margin-right: 15px;
+        }
+        
+        .discount-badge {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        
+        .product-description {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #555;
+            margin: 25px 0;
+            padding: 20px;
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+        
+        .product-features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+        
+        .product-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+        }
+        
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .product-features i {
+            color: var(--primary-yellow);
+            margin-left: 10px;
+            font-size: 18px;
+        }
+        
+        .quantity-section {
+            margin: 30px 0;
+        }
+        
+        .quantity-label {
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--primary-black);
+        }
+        
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quantity-btn {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-black);
+            color: var(--primary-yellow);
+            border: none;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            transform: scale(1.1);
+        }
+        
+        .quantity-input {
+            width: 80px;
+            height: 45px;
+            text-align: center;
+            font-weight: 900;
+            font-size: 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+        }
+        
+        .quantity-input:focus {
+            border-color: var(--primary-yellow);
+            outline: none;
+        }
+        
+        .stock-status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        
+        .in-stock {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .low-stock {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .out-stock {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-add-to-cart {
+            flex: 1;
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            border: none;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 900;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-add-to-cart:hover {
+            background-color: var(--primary-black);
+            color: var(--primary-yellow);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn-buy-now {
+            flex: 1;
+            background-color: var(--primary-black);
+            color: var(--primary-yellow);
+            border: none;
+            padding: 18px;
+            font-size: 20px;
+            font-weight: 900;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-buy-now:hover {
+            background-color: var(--dark-gray);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-meta {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid var(--light-gray);
+        }
+        
+        .meta-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        
+        .meta-label {
+            color: #666;
+            font-weight: 600;
+        }
+        
+        .meta-value {
+            color: var(--primary-black);
+            font-weight: 700;
+        }
+        
+        .product-tabs {
+            margin-top: 50px;
+        }
+        
+        .nav-tabs {
+            border-bottom: 3px solid var(--light-gray);
+        }
+        
+        .nav-tabs .nav-link {
+            border: none;
+            color: #666;
+            font-weight: 700;
+            font-size: 18px;
+            padding: 15px 30px;
+            margin: 0 5px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            color: var(--primary-yellow);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+        }
+        
+        .tab-content {
+            background: var(--secondary-white);
+            padding: 40px;
+            border-radius: 0 0 15px 15px;
+        }
+        
+        .specifications-table {
+            width: 100%;
+        }
+        
+        .specifications-table tr {
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .specifications-table td {
+            padding: 15px 10px;
+        }
+        
+        .specifications-table td:first-child {
+            font-weight: 700;
+            color: var(--primary-black);
+            width: 40%;
+        }
+        
+        .specifications-table td:last-child {
+            color: #666;
+        }
+        
+        .review-item {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .reviewer-name {
+            font-weight: 700;
+            color: var(--primary-black);
+        }
+        
+        .review-date {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .related-products {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--primary-black);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .related-product-card {
+            background: var(--secondary-white);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            height: 100%;
+        }
+        
+        .related-product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .related-product-image {
+            width: 100%;
+            height: 200px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .related-product-image i {
+            font-size: 80px;
+            color: var(--primary-black);
+            opacity: 0.1;
+        }
+        
+        .related-product-body {
+            padding: 20px;
+        }
+        
+        .related-product-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-black);
+            margin-bottom: 10px;
+        }
+        
+        .related-product-price {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary-yellow);
+        }
+        
+        .footer {
+            background-color: var(--primary-black);
+            color: var(--secondary-white);
+            padding: 50px 0 20px;
+        }
+        
+        .footer-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-yellow);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--secondary-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-yellow);
+            padding-right: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-white);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #999;
+        }
+        
+        @media (max-width: 768px) {
+            .product-gallery {
+                min-height: 300px;
+            }
+            
+            .product-main-image {
+                font-size: 120px;
+            }
+            
+            .product-title {
+                font-size: 24px;
+            }
+            
+            .product-price {
+                font-size: 32px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <i class="fas fa-phone-alt"></i> +20 123 456 7890
+                    <span class="mx-3">|</span>
+                    <i class="fas fa-envelope"></i> info@electrictools.com
+                </div>
+                <div class="col-md-6 text-start">
+                    <span>مرحباً بكم في متجر الأدوات الكهربائية</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bolt"></i> الأدوات <span class="highlight">الكهربائية</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="products_page.html">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="track_page.html">تتبع الطلب</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">تواصل معنا</a>
+                    </li>
+                </ul>
+                <a href="cart_page.html" class="btn btn-primary-custom btn-sm">
+                    <i class="fas fa-shopping-cart"></i> السلة (0)
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html"><i class="fas fa-home"></i> الرئيسية</a></li>
+                <li class="breadcrumb-item"><a href="products_page.html">المنتجات</a></li>
+                <li class="breadcrumb-item active">مثقاب كهربائي احترافي</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="product-detail-card">
+                <div class="row g-0">
+                    
+                    <!-- Product Gallery -->
+                    <div class="col-lg-6">
+                        <div class="product-gallery">
+                            <span class="product-badge">الأكثر مبيعاً</span>
+                            <i class="fas fa-hammer product-main-image"></i>
+                        </div>
+                        <div class="thumbnail-gallery">
+                            <div class="thumbnail active">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                            <div class="thumbnail">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                            <div class="thumbnail">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                            <div class="thumbnail">
+                                <i class="fas fa-hammer"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Info -->
+                    <div class="col-lg-6">
+                        <div class="product-info">
+                            <div class="product-category">
+                                <i class="fas fa-tag"></i> أدوات كهربائية
+                            </div>
+                            
+                            <h1 class="product-title">مثقاب كهربائي احترافي 750 واط</h1>
+                            
+                            <div class="product-rating">
+                                <span class="stars">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </span>
+                                <span class="rating-text">(4.5 من 5) - 127 تقييم</span>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="product-price">
+                                    1,250 <span class="currency">جنيه</span>
+                                </div>
+                                <span class="old-price">1,500 ج</span>
+                                <span class="discount-badge">خصم 17%</span>
+                            </div>
+
+                            <div class="product-description">
+                                <strong>وصف المنتج:</strong><br>
+                                مثقاب كهربائي احترافي قوي بقدرة 750 واط مع سرعتين قابلة للتعديل. مثالي للحفر في الخشب، المعادن، والبلاستيك. يأتي مع مجموعة متنوعة من الريش بأحجام مختلفة وحقيبة حمل أنيقة.
+                            </div>
+
+                            <ul class="product-features">
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    قوة المحرك: 750 واط
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    سرعتان قابلة للتعديل (0-1200 / 0-3000 دورة/دقيقة)
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    يشمل مجموعة ريش متعددة الأحجام
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    مقبض مريح مع قبضة مطاطية
+                                </li>
+                                <li>
+                                    <i class="fas fa-check-circle"></i>
+                                    ضمان سنتين ضد عيوب الصناعة
+                                </li>
+                            </ul>
+
+                            <div class="quantity-section">
+                                <div class="quantity-label">
+                                    <i class="fas fa-sort-numeric-up"></i> الكمية:
+                                </div>
+                                <div class="quantity-control">
+                                    <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                                    <input type="number" class="quantity-input" value="1" min="1" max="10" id="productQuantity">
+                                    <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                                    <span class="stock-status in-stock">
+                                        <i class="fas fa-check"></i> متوفر في المخزون (45 قطعة)
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="action-buttons">
+                                <button class="btn-add-to-cart" onclick="addToCart()">
+                                    <i class="fas fa-shopping-cart"></i> أضف إلى السلة
+                                </button>
+                                <button class="btn-buy-now" onclick="buyNow()">
+                                    <i class="fas fa-bolt"></i> اشتري الآن
+                                </button>
+                            </div>
+
+                            <div class="product-meta">
+                                <div class="meta-item">
+                                    <span class="meta-label">رقم المنتج:</span>
+                                    <span class="meta-value">PRD-750-001</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">الفئة:</span>
+                                    <span class="meta-value">أدوات كهربائية</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">العلامة التجارية:</span>
+                                    <span class="meta-value">بوش المانيا</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-label">بلد المنشأ:</span>
+                                    <span class="meta-value">ألمانيا</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Product Tabs -->
+            <div class="product-tabs">
+                <ul class="nav nav-tabs" id="productTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="specs-tab" data-bs-toggle="tab" data-bs-target="#specs" type="button">
+                            <i class="fas fa-list"></i> المواصفات التقنية
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button">
+                            <i class="fas fa-star"></i> التقييمات (127)
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="shipping-tab" data-bs-toggle="tab" data-bs-target="#shipping" type="button">
+                            <i class="fas fa-truck"></i> الشحن والإرجاع
+                        </button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="productTabContent">
+                    
+                    <!-- Specifications -->
+                    <div class="tab-pane fade show active" id="specs">
+                        <table class="specifications-table">
+                            <tr>
+                                <td>قوة المحرك</td>
+                                <td>750 واط</td>
+                            </tr>
+                            <tr>
+                                <td>السرعة القصوى</td>
+                                <td>0-3000 دورة في الدقيقة</td>
+                            

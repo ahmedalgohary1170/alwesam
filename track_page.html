@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر الأدوات الكهربائية - تتبع الطلب</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-yellow: #FFD700;
+            --secondary-white: #FFFFFF;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light-gray);
+            direction: rtl;
+        }
+        
+        .top-header {
+            background-color: var(--primary-black);
+            color: var(--secondary-white);
+            padding: 10px 0;
+            font-size: 14px;
+        }
+        
+        .navbar {
+            background-color: var(--secondary-white) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-black) !important;
+        }
+        
+        .navbar-brand .highlight {
+            color: var(--primary-yellow);
+        }
+        
+        .nav-link {
+            color: var(--primary-black) !important;
+            font-weight: 600;
+            margin: 0 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-yellow) !important;
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--primary-black);
+            color: var(--primary-yellow);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--dark-gray) 100%);
+            color: var(--secondary-white);
+            padding: 60px 0;
+            margin-bottom: 50px;
+        }
+        
+        .page-title {
+            font-size: 42px;
+            font-weight: 900;
+        }
+        
+        .track-section {
+            padding-bottom: 80px;
+        }
+        
+        .track-form-card {
+            background: var(--secondary-white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        
+        .track-form-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-black);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .form-label {
+            font-weight: 700;
+            color: var(--primary-black);
+            margin-bottom: 8px;
+        }
+        
+        .form-control {
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-yellow);
+            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+        }
+        
+        .btn-track {
+            background-color: var(--primary-black);
+            color: var(--primary-yellow);
+            border: none;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: 900;
+            border-radius: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn-track:hover {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .order-status-card {
+            background: var(--secondary-white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 3px 20px rgba(0,0,0,0.08);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .order-info {
+            background: var(--light-gray);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .order-info-row:last-child {
+            margin-bottom: 0;
+        }
+        
+        .order-info-label {
+            font-weight: 600;
+            color: #666;
+        }
+        
+        .order-info-value {
+            font-weight: 700;
+            color: var(--primary-black);
+        }
+        
+        .tracking-timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding: 25px 0 25px 80px;
+            border-right: 3px solid var(--light-gray);
+        }
+        
+        .timeline-item:last-child {
+            border-right: none;
+        }
+        
+        .timeline-icon {
+            position: absolute;
+            right: -20px;
+            top: 25px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 18px;
+        }
+        
+        .timeline-item.active .timeline-icon {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.3);
+        }
+        
+        .timeline-item.completed .timeline-icon {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .timeline-content {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .timeline-item.active .timeline-content {
+            background: linear-gradient(135deg, var(--primary-yellow) 0%, #ffd700cc 100%);
+        }
+        
+        .timeline-item.completed .timeline-content {
+            background: #d4edda;
+        }
+        
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary-black);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-date {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-description {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 0;
+        }
+        
+        .footer {
+            background-color: var(--primary-black);
+            color: var(--secondary-white);
+            padding: 50px 0 20px;
+            margin-top: 80px;
+        }
+        
+        .footer-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--primary-yellow);
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--secondary-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-yellow);
+            padding-right: 10px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--secondary-white);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 14px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <i class="fas fa-phone-alt"></i> +20 123 456 7890
+                    <span class="mx-3">|</span>
+                    <i class="fas fa-envelope"></i> info@electrictools.com
+                </div>
+                <div class="col-md-6 text-start">
+                    <span>مرحباً بكم في متجر الأدوات الكهربائية</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-bolt"></i> الأدوات <span class="highlight">الكهربائية</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products_page.html">المنتجات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="track_page.html">تتبع الطلب</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">تواصل معنا</a>
+                    </li>
+                </ul>
+                <a href="cart_page.html" class="btn btn-primary-custom btn-sm">
+                    <i class="fas fa-shopping-cart"></i> السلة (0)
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container text-center">
+            <h1 class="page-title"><i class="fas fa-truck"></i> تتبع طلبك</h1>
+            <p class="lead">أدخل رقم الطلب لمعرفة حالة الشحنة</p>
+        </div>
+    </div>
+
+    <!-- Track Section -->
+    <section class="track-section">
+        <div class="container">
+            
+            <!-- Track Form -->
+            <div class="track-form-card">
+                <h3 class="track-form-title">
+                    <i class="fas fa-search"></i> استعلام عن الطلب
+                </h3>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="fas fa-hashtag"></i> رقم الطلب
+                        </label>
+                        <input type="text" class="form-control" placeholder="مثال: ORD-2025-001234" required>
+                        <small class="text-muted">ستجد رقم الطلب في رسالة التأكيد المرسلة إليك</small>
+                    </div>
+                    <button type="submit" class="btn-track">
+                        <i class="fas fa-search"></i> تتبع الطلب
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Status (Example - would be shown after form submission) -->
+            <div class="order-status-card">
+                <h3 class="track-form-title">
+                    <i class="fas fa-box"></i> حالة الطلب #ORD-2025-001234
+                </h3>
+
+                <div class="order-info">
+                    <div class="order-info-row">
+                        <span class="order-info-label">تاريخ الطلب:</span>
+                        <span class="order-info-value">23 أكتوبر 2025</span>
+                    </div>
+                    <div class="order-info-row">
+                        <span class="order-info-label">إجمالي المبلغ:</span>
+                        <span class="order-info-value">3,600 جنيه</span>
+                    </div>
+                    <div class="order-info-row">
+                        <span class="order-info-label">عدد المنتجات:</span>
+                        <span class="order-info-value">4 منتجات</span>
+                    </div>
+                    <div class="order-info-row">
+                        <span class="order-info-label">المحافظة:</span>
+                        <span class="order-info-value">القاهرة</span>
+                    </div>
+                </div>
+
+                <div class="tracking-timeline">
+                    
+                    <!-- Step 1: Completed -->
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">تم استلام الطلب</h4>
+                            <p class="timeline-date">23 أكتوبر 2025 - 10:30 صباحاً</p>
+                            <p class="timeline-description">
+                                تم استلام طلبك بنجاح وجاري تجهيزه للشحن
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Completed -->
+                    <div class="timeline-item completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">تم التأكيد والتجهيز</h4>
+                            <p class="timeline-date">24 أكتوبر 2025 - 09:15 صباحاً</p>
+                            <p class="timeline-description">
+                                تم تأكيد طلبك وتجهيز المنتجات للشحن
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Active -->
+                    <div class="timeline-item active">
+                        <div class="timeline-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">جاري الشحن</h4>
+                            <p class="timeline-date">25 أكتوبر 2025 - 02:45 مساءً</p>
+                            <p class="timeline-description">
+                                طلبك الآن في الطريق إليك. المندوب: أحمد محمد - هاتف: 01234567890
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Pending -->
+                    <div class="timeline-item">
+                        <div class="timeline-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4 class="timeline-title">تم التوصيل</h4>
+                            <p class="timeline-date">في انتظار التوصيل</p>
+                            <p class="timeline-description">
+                                سيتم تسليم الطلب خلال 1-2 يوم عمل
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="alert alert-info mt-4" style="background-color: #d1ecf1; border: none; border-radius: 10px;">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>هل لديك استفسار؟</strong>
+                    <p class="mb-0 mt-2">
+                        تواصل معنا على: <strong>+20 123 456 7890</strong> أو عبر الواتساب
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="footer-title">
+                        <i class="fas fa-bolt"></i> الأدوات الكهربائية
+                    </h3>
+                    <p>متجرك الموثوق للحصول على أفضل الأدوات الكهربائية بجودة عالية وأسعار تنافسية</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h3 class="footer-title">روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="products_page.html"><i class="fas fa-chevron-left"></i> المنتجات</a></li>
+                        <li><a href="cart_page.html"><i class="fas fa-chevron-left"></i> السلة</a></li>
+                        <li><a href="track_page.html"><i class="fas fa-chevron-left"></i> تتبع الطلب</a></li>
+                        <li><a href="admin_page.html"><i class="fas fa-chevron-left"></i> لوحة التحكم</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h3 class="footer-title">تواصل معنا</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</li>
+                        <li><i class="fas fa-phone"></i> +20 123 456 7890</li>
+                        <li><i class="fas fa-envelope"></i> info@electrictools.com</li>
+                        <li><i class="fas fa-clock"></i> السبت - الخميس: 9 صباحاً - 6 مساءً</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة © 2025 متجر الأدوات الكهربائية</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // نموذج البحث عن الطلب
+            const trackForm = document.querySelector('form');
+            const orderStatusCard = document.querySelector('.order-status-card');
+            
+            // إخفاء بطاقة حالة الطلب في البداية
+            if (orderStatusCard) {
+                orderStatusCard.style.display = 'none';
+            }
+            
+            if (trackForm) {
+                trackForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const orderNumber = this.querySelector('input[type="text"]').value.trim();
+                    
+                    if (orderNumber) {
+                        // محاكاة البحث عن الطلب
+                        showLoading();
+                        
+                        setTimeout(() => {
+                            hideLoading();
+                            showOrderStatus(orderNumber);
+                        }, 1500);
+                    } else {
+                        showNotification('يرجى إدخال رقم الطلب', 'danger');
+                    }
+                });
+            }
+            
+            function showLoading() {
+                const loadingDiv = document.createElement('div');
+                loadingDiv.id = 'loading';
+                loadingDiv.innerHTML = `
+                    <div style="text-align: center; padding: 40px;">
+                        <div class="spinner-border text-warning" role="status" style="width: 3rem; height: 3rem;">
+                            <span class="visually-hidden">جاري البحث...</span>
+                        </div>
+                        <p class="mt-3">جاري البحث عن طلبك...</p>
+                    </div>
+                `;
+                
+                const trackFormCard = document.querySelector('.track-form-card');
+                if (trackFormCard) {
+                    trackFormCard.appendChild(loadingDiv);
+                }
+            }
+            
+            function hideLoading() {
+                const loading = document.getElementById('loading');
+                if (loading) {
+                    loading.remove();
+                }
+            }
+            
+            function showOrderStatus(orderNumber) {
+                if (orderStatusCard) {
+                    // تحديث رقم الطلب في العنوان
+                    const title = orderStatusCard.querySelector('.track-form-title');
+                    if (title) {
+                        title.innerHTML = `<i class="fas fa-box"></i> حالة الطلب #${orderNumber}`;
+                    }
+                    
+                    orderStatusCard.style.display = 'block';
+                    orderStatusCard.scrollIntoView({ behavior: 'smooth' });
+                    
+                    showNotification('تم العثور على طلبك بنجاح!', 'success');
+                }
+            }
+            
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show`;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                `;
+                notification.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 4000);
+            }
+            
+            // تأثيرات بصرية للخط الزمني
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            timelineItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(50px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'all 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, index * 200);
+            });
+        });
+    </script>

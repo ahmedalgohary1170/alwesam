@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - متجر الأدوات الكهربائية</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-black: #000000;
+            --primary-yellow: #FFD700;
+            --secondary-white: #FFFFFF;
+            --dark-gray: #1a1a1a;
+            --light-gray: #f8f9fa;
+            --admin-dark: #0d0d0d;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-gray);
+            direction: rtl;
+            color: var(--secondary-white);
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--admin-dark) 100%);
+            padding: 20px 0;
+            border-bottom: 3px solid var(--primary-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .admin-brand {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--secondary-white);
+        }
+        
+        .admin-brand .highlight {
+            color: var(--primary-yellow);
+        }
+        
+        .admin-nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .admin-nav-link {
+            color: var(--secondary-white);
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .admin-nav-link:hover {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+        }
+        
+        .admin-nav-link.active {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+        }
+        
+        .stats-section {
+            padding: 40px 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-black) 0%, var(--admin-dark) 100%);
+            border: 2px solid var(--dark-gray);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .stat-card:hover {
+            border-color: var(--primary-yellow);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .stat-icon {
+            font-size: 50px;
+            color: var(--primary-yellow);
+            margin-bottom: 15px;
+        }
+        
+        .stat-number {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--secondary-white);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #999;
+            font-weight: 600;
+        }
+        
+        .admin-section {
+            background-color: var(--primary-black);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid var(--dark-gray);
+        }
+        
+        .section-title {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary-yellow);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--dark-gray);
+        }
+        
+        .btn-admin-primary {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 700;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin-primary:hover {
+            background-color: var(--secondary-white);
+            color: var(--primary-black);
+            transform: translateY(-2px);
+        }
+        
+        .btn-admin-secondary {
+            background-color: var(--dark-gray);
+            color: var(--secondary-white);
+            border: 2px solid var(--primary-yellow);
+            padding: 10px 25px;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-admin-secondary:hover {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+        }
+        
+        .form-label {
+            color: var(--secondary-white);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-control,
+        .form-select {
+            background-color: var(--dark-gray);
+            border: 2px solid #2a2a2a;
+            color: var(--secondary-white);
+            padding: 12px;
+            border-radius: 8px;
+        }
+        
+        .form-control:focus,
+        .form-select:focus {
+            background-color: var(--dark-gray);
+            border-color: var(--primary-yellow);
+            color: var(--secondary-white);
+            box-shadow: 0 0 0 0.2rem rgba(255, 215, 0, 0.25);
+        }
+        
+        .table-admin {
+            background-color: var(--primary-black);
+            color: var(--secondary-white);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .table-admin thead {
+            background-color: var(--primary-yellow);
+            color: var(--primary-black);
+        }
+        
+        .table-admin thead th {
+            font-weight: 900;
+            padding: 15px;
+            border: none;
+        }
+        
+        .table-admin tbody td {
+            padding: 15px;
+            border-bottom: 1px solid var(--dark-gray);
+            vertical-align: middle;
+        }
+        
+        .table-admin tbody tr:hover {
+            background-color: var(--dark-gray);
+        }
+        
+        .badge-status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        
+        .badge-pending {
+            background-color: #ffc107;
+            color: var(--primary-black);
+        }
+        
+        .badge-processing {
+            background-color: #17a2b8;
+            color: white;
+        }
+        
+        .badge-shipped {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .badge-delivered {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .badge-cancelled {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            margin: 0 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-edit {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background-color: #0056b3;
+        }
+        
+        .btn-delete {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background-color: #c82333;
+        }
+        
+        .btn-view {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background-color: #218838;
+        }
+        
+        .modal-content {
+            background-color: var(--primary-black);
+            border: 2px solid var(--primary-yellow);
+            color: var(--secondary-white);
+        }
+        
+        .modal-header {
+            border-bottom: 2px solid var(--dark-gray);
+        }
+        
+        .modal-title {
+            color: var(--primary-yellow);
+            font-weight: 900;
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-nav {
+                flex-wrap: wrap;
+            }
+            
+            .table-admin {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Admin Header -->
+    <div class="admin-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+                <div class="admin-brand">
+                    <i class="fas fa-shield-alt"></i> لوحة <span class="highlight">التحكم</span>
+                </div>
+                <div class="admin-nav">
+                    <a href="index.html" class="admin-nav-link">
+                        <i class="fas fa-home"></i> الموقع
+                    </a>
+                    <a href="#" class="admin-nav-link active">
+                        <i class="fas fa-tachometer-alt"></i> الإحصائيات
+                    </a>
+                    <a href="#" class="admin-nav-link">
+                        <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-number">247</div>
+                        <div class="stat-label">إجمالي الطلبات</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">المنتجات</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">1,842</div>
+                        <div class="stat-label">العملاء</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-number">₪456K</div>
+                        <div class="stat-label">إجمالي المبيعات</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-4">
+        <div class="container">
+            
+            <!-- Products Management -->
+            <div class="admin-section">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="section-title mb-0">
+                        <i class="fas fa-boxes"></i> إدارة المنتجات
+                    </h2>
+                    <button class="btn-admin-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                        <i class="fas fa-plus"></i> إضافة منتج جديد
+                    </button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-admin">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>اسم المنتج</th>
+                                <th>السعر</th>
+                                <th>المخزون</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>مثقاب كهربائي احترافي</td>
+                                <td>1,250 ج</td>
+                                <td>45</td>
+                                <td><span class="badge-status badge-delivered">متوفر</span></td>
+                                <td>
+                                    <button class="action-btn btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>صاروخ زاوية 850 واط</td>
+                                <td>950 ج</td>
+                                <td>32</td>
+                                <td><span class="badge-status badge-delivered">متوفر</span></td>
+                                <td>
+                                    <button class="action-btn btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td>مفك كهربائي لاسلكي</td>
+                                <td>450 ج</td>
+                                <td>3</td>
+                                <td><span class="badge-status badge-pending">مخزون منخفض</span></td>
+                                <td>
+                                    <button class="action-btn btn-edit">
+                                        <i class="fas fa-edit"></i>
+                                    </button>
+                                    <button class="action-btn btn-delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Management -->
+            <div class="admin-section">
+                <h2 class="section-title">
+                    <i class="fas fa-shopping-bag"></i> إدارة الطلبات
+                </h2>
+
+                <div class="table-responsive">
+                    <table class="table table-admin">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>العميل</th>
+                                <th>المبلغ</th>
+                                <th>التاريخ</th>
+                                <th>الحالة</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#ORD-001234</td>
+                                <td>أحمد محمد</td>
+                                <td>3,600 ج</td>
+                                <td>23 أكتوبر 2025</td>
+                                <td><span class="badge-status badge-shipped">جاري الشحن</span></td>
+                                <td>
+                                    <button class="action-btn btn-view">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <select class="form-select form-select-sm d-inline-block" style="width: auto; background-color: var(--dark-gray); color: var(--secondary-white);">
+                                        <option>قيد المعالجة</option>
+                                        <option selected>جاري الشحن</option>
+                                        <option>تم التوصيل</option>
+                                        <option>ملغي</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-001233</td>
+                                <td>سارة علي</td>
+                                <td>2,100 ج</td>
+                                <td>22 أكتوبر 2025</td>
+                                <td><span class="badge-status badge-delivered">تم التوصيل</span></td>
+                                <td>
+                                    <button class="action-btn btn-view">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <select class="form-select form-select-sm d-inline-block" style="width: auto; background-color: var(--dark-gray); color: var(--secondary-white);">
+                                        <option>قيد المعالجة</option>
+                                        <option>جاري الشحن</option>
+                                        <option selected>تم التوصيل</option>
+                                        <option>ملغي</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#ORD-001232</td>
+                                <td>محمد حسن</td>
+                                <td>1,850 ج</td>
+                                <td>21 أكتوبر 2025</td>
+                                <td><span class="badge-status badge-processing">قيد المعالجة</span></td>
+                                <td>
+                                    <button class="action-btn btn-view">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <select class="form-select form-select-sm d-inline-block" style="width: auto; background-color: var(--dark-gray); color: var(--secondary-white);">
+                                        <option selected>قيد المعالجة</option>
+                                        <option>جاري الشحن</option>
+                                        <option>تم التوصيل</option>
+                                        <option>ملغي</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus-circle"></i> إضافة منتج جديد
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">اسم المنتج</label>
+                                <input type="text" class="form-control" placeholder="أدخل اسم المنتج">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">السعر</label>
+                                <input type="number" class="form-control" placeholder="السعر بالجنيه">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الكمية المتوفرة</label>
+                                <input type="number" class="form-control" placeholder="الكمية">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">الفئة</label>
+                                <select class="form-select">
+                                    <option>أدوات كهربائية</option>
+                                    <option>أدوات يدوية</option>
+                                    <option>قطع غيار</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">الوصف</label>
+                            <textarea class="form-control" rows="3" placeholder="وصف المنتج"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">صورة المنتج</label>
+                            <input type="file" class="form-control" accept="image/*">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-admin-secondary" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="button" class="btn-admin-primary">
+                        <i class="fas fa-save"></i> حفظ المنتج
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // إدارة المنتجات
+            const editButtons = document.querySelectorAll('.btn-edit');
+            const deleteButtons = document.querySelectorAll('.btn-delete');
+            const addProductButton = document.querySelector('[data-bs-target="#addProductModal"]');
+            
+            // أزرار التعديل
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    showNotification('تم فتح نموذج التعديل', 'info');
+                });
+            });
+            
+            // أزرار الحذف
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                        const row = this.closest('tr');
+                        row.style.transition = 'all 0.3s ease';
+                        row.style.opacity = '0';
+                        row.style.transform = 'translateX(-100%)';
+                        
+                        setTimeout(() => {
+                            row.remove();
+                            showNotification('تم حذف المنتج بنجاح', 'success');
+                        }, 300);
+                    }
+                });
+            });
+            
+            // إضافة منتج جديد
+            if (addProductButton) {
+                addProductButton.addEventListener('click', function() {
+                    // تنظيف النموذج
+                    const form = document.querySelector('#addProductModal form');
+                    if (form) {
+                        form.reset();
+                    }
+                });
+            }
+            
+            // حفظ المنتج الجديد
+            const saveProductButton = document.querySelector('#addProductModal .btn-admin-primary');
+            if (saveProductButton) {
+                saveProductButton.addEventListener('click', function() {
+                    const form = document.querySelector('#addProductModal form');
+                    const formData = new FormData(form);
+                    
+                    // التحقق من البيانات المطلوبة
+                    const productName = form.querySelector('input[placeholder="أدخل اسم المنتج"]').value;
+                    const price = form.querySelector('input[placeholder="السعر بالجنيه"]').value;
+                    
+                    if (productName && price) {
+                        // إضافة المنتج إلى الجدول
+                        addProductToTable(productName, price);
+                        
+                        // إغلاق النموذج
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('addProductModal'));
+                        modal.hide();
+                        
+                        showNotification('تم إضافة المنتج بنجاح', 'success');
+                    } else {
+                        showNotification('يرجى ملء جميع البيانات المطلوبة', 'danger');
+                    }
+                });
+            }
+            
+            // إدارة الطلبات
+            const orderStatusSelects = document.querySelectorAll('.form-select');
+            orderStatusSelects.forEach(select => {
+                select.addEventListener('change', function() {
+                    const row = this.closest('tr');
+                    const statusBadge = row.querySelector('.badge-status');
+                    const newStatus = this.value;
+                    
+                    // تحديث الشارة
+                    statusBadge.className = 'badge-status';
+                    statusBadge.textContent = newStatus;
+                    
+                    switch(newStatus) {
+                        case 'قيد المعالجة':
+                            statusBadge.classList.add('badge-processing');
+                            break;
+                        case 'جاري الشحن':
+                            statusBadge.classList.add('badge-shipped');
+                            break;
+                        case 'تم التوصيل':
+                            statusBadge.classList.add('badge-delivered');
+                            break;
+                        case 'ملغي':
+                            statusBadge.classList.add('badge-cancelled');
+                            break;
+                    }
+                    
+                    showNotification(`تم تحديث حالة الطلب إلى: ${newStatus}`, 'success');
+                });
+            });
+            
+            // تحديث الإحصائيات
+            updateStats();
+            
+            function addProductToTable(name, price) {
+                const tbody = document.querySelector('.table-admin tbody');
+                const newRow = document.createElement('tr');
+                
+                // إنشاء معرف فريد
+                const productId = '#' + String(Date.now()).slice(-3);
+                
+                newRow.innerHTML = `
+                    <td>${productId}</td>
+                    <td>${name}</td>
+                    <td>${price} ج</td>
+                    <td>0</td>
+                    <td><span class="badge-status badge-pending">مخزون منخفض</span></td>
+                    <td>
+                        <button class="action-btn btn-edit">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="action-btn btn-delete">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                
+                tbody.appendChild(newRow);
+                
+                // إضافة مستمعي الأحداث للمنتج الجديد
+                const newEditButton = newRow.querySelector('.btn-edit');
+                const newDeleteButton = newRow.querySelector('.btn-delete');
+                
+                newEditButton.addEventListener('click', function() {
+                    showNotification('تم فتح نموذج التعديل', 'info');
+                });
+                
+                newDeleteButton.addEventListener('click', function() {
+                    if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+                        newRow.style.transition = 'all 0.3s ease';
+                        newRow.style.opacity = '0';
+                        newRow.style.transform = 'translateX(-100%)';
+                        
+                        setTimeout(() => {
+                            newRow.remove();
+                            showNotification('تم حذف المنتج بنجاح', 'success');
+                        }, 300);
+                    }
+                });
+            }
+            
+            function updateStats() {
+                // محاكاة تحديث الإحصائيات
+                const statNumbers = document.querySelectorAll('.stat-number');
+                
+                statNumbers.forEach(stat => {
+                    const currentValue = parseInt(stat.textContent.replace(/[^\d]/g, ''));
+                    const newValue = currentValue + Math.floor(Math.random() * 5);
+                    
+                    // تأثير العد المتدرج
+                    animateNumber(stat, currentValue, newValue);
+                });
+            }
+            
+            function animateNumber(element, start, end) {
+                const duration = 2000;
+                const increment = (end - start) / (duration / 16);
+                let current = start;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= end) {
+                        current = end;
+                        clearInterval(timer);
+                    }
+                    
+                    if (element.textContent.includes('₪')) {
+                        element.textContent = '₪' + Math.floor(current).toLocaleString() + 'K';
+                    } else {
+                        element.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 16);
+            }
+            
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = `alert alert-${type === 'success' ? 'success' : type === 'danger' ? 'danger' : 'info'} alert-dismissible fade show`;
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                    min-width: 300px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                `;
+                notification.innerHTML = `
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 4000);
+            }
+        });
+    </script>
